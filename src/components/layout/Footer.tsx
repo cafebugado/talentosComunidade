@@ -1,14 +1,21 @@
 import { Heart } from 'lucide-react'
+import logoElemento from '../../assets/logoElemento.png'
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-100 text-gray-400 py-10 mt-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-sm flex flex-wrap items-center justify-center gap-1.5 px-4 text-center leading-relaxed">
-            Feito com <Heart className="w-3.5 h-3.5 text-purple-400 fill-purple-400 shrink-0" /> bugs e muito café por gente que acredita no poder da colaboração.
+    <footer className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8 py-10">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <img src={logoElemento} alt="" className="size-6 object-contain" />
+            <span className="text-[15px] font-semibold text-ink">Café Bugado</span>
+          </div>
+          <p className="text-sm leading-6 text-ink-2 sm:text-center sm:max-w-md">
+            Feito com{' '}
+            <Heart className="inline size-3.5 -mt-0.5 fill-current text-ink-3" strokeWidth={1.5} aria-label="amor" />{' '}
+            bugs e muito café por gente que acredita no poder da colaboração.
           </p>
-          <p className="text-sm">© {new Date().getFullYear()} Café Bugado</p>
+          <p className="font-mono text-xs text-ink-3 tabular-nums">© {new Date().getFullYear()} Café Bugado</p>
         </div>
       </div>
     </footer>

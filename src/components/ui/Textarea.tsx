@@ -1,4 +1,5 @@
 import { type TextareaHTMLAttributes, forwardRef } from 'react'
+import { errorId, fieldStyles } from './fieldStyles'
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   error?: boolean
@@ -9,32 +10,27 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ error, currentLength, maxLength, className = '', ...props }, ref) => {
     const isNearLimit = maxLength && currentLength !== undefined && currentLength > maxLength * 0.85
+    const counterId = props.id ? `${props.id}-counter` : undefined
+    const describedBy = [error ? errorId(props.id) : undefined, counterId].filter(Boolean).join(' ') || undefined
 
     return (
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         <textarea
           ref={ref}
-          className={`
-            w-full px-4 py-3 rounded-xl border text-sm text-gray-900 bg-white
-            placeholder:text-gray-400 transition-all duration-200 resize-none
-            focus:outline-none focus:ring-2 focus:ring-[#7E46EA] focus:border-transparent
-            disabled:bg-gray-50 disabled:cursor-not-allowed
-            ${error
-              ? 'border-red-400 bg-red-50 focus:ring-red-400'
-              : 'border-gray-200 hover:border-gray-300'
-            }
-            ${className}
-          `}
+          aria-invalid={error || undefined}
+          aria-describedby={describedBy}
+          className={fieldStyles(error, `px-3.5 py-3 leading-6 resize-none ${className}`)}
           {...props}
         />
         {maxLength !== undefined && currentLength !== undefined && (
           <p
-            className={`text-xs text-right ${
+            id={counterId}
+            className={`self-end font-mono text-xs tabular-nums ${
               currentLength > maxLength
-                ? 'text-red-500'
+                ? 'text-danger'
                 : isNearLimit
-                ? 'text-amber-500'
-                : 'text-gray-400'
+                ? 'text-warn'
+                : 'text-ink-3'
             }`}
           >
             {currentLength}/{maxLength}
