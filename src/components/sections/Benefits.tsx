@@ -35,35 +35,33 @@ const benefits = [
 
 export function Benefits() {
   return (
-    <section id="beneficios" className="py-10 sm:py-20 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Por que criar seu perfil na Café Bugado?
-          </h2>
-          <p className="text-gray-500 text-sm sm:text-lg max-w-xl mx-auto">
-            Aqui você não só entra na comunidade, você passa a fazer parte dela de verdade.
-          </p>
-        </div>
+    <section id="beneficios" className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8 py-16 sm:py-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-[28px] leading-9 font-medium tracking-[-0.01em] text-ink text-balance sm:text-4xl sm:leading-[1.15] sm:tracking-[-0.02em]">
+              Por que criar seu perfil na Café Bugado?
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-ink-2 sm:text-lg sm:leading-8">
+              Aqui você não só entra na comunidade, você passa a fazer parte dela de verdade.
+            </p>
+            <p className="mt-6 font-mono text-xs text-ink-3">
+              <span aria-hidden="true">// </span>criar seu perfil leva menos de 2 minutos
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:-translate-y-1 transition-all duration-300 group"
-            >
-              <div className="w-12 h-12 bg-[#7E46EA]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#7E46EA] transition-colors duration-300">
-                <Icon className="w-6 h-6 text-[#7E46EA] group-hover:text-white transition-colors duration-300" />
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2 text-base sm:text-lg">{title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{description}</p>
-            </div>
-          ))}
+          <ul className="divide-y divide-line border-y border-line">
+            {benefits.map(({ icon: Icon, title, description }) => (
+              <li key={title} className="flex gap-4 py-6">
+                <Icon className="size-4.5 mt-1 shrink-0 text-ink-2" strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <h3 className="text-[17px] leading-7 font-medium text-ink">{title}</h3>
+                  <p className="mt-1 text-[15px] leading-6 text-ink-2">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <p className="text-center text-sm text-gray-400 mt-10">
-          Criar seu perfil leva menos de 2 minutos.
-        </p>
       </div>
     </section>
   )

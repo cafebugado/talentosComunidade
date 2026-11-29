@@ -11,7 +11,8 @@ export default function App() {
         closeButton
         toastOptions={{
           style: {
-            fontFamily: 'Inter, system-ui, sans-serif',
+            fontFamily: 'var(--font-sans)',
+            borderRadius: '12px',
           },
         }}
       />

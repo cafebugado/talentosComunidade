@@ -1,62 +1,91 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #f4effe;
-  --color-primary-100: #e8dffd;
-  --color-primary-200: #d0bffb;
-  --color-primary-300: #b08ff7;
-  --color-primary-400: #9664f0;
-  --color-primary-500: #7E46EA;
-  --color-primary-600: #7E46EA;
-  --color-primary-700: #6535c8;
-  --color-primary-800: #4f28a0;
-  --color-primary-900: #3a1d78;
-  --color-primary-950: #1e0d45;
+  /* Neutros quentes, puxados para papel e café */
+  --color-bg: #faf8f4;
+  --color-surface: #ffffff;
+  --color-raised: #f3efe8;
+  --color-ink: #1f1b16;
+  --color-ink-2: #5e554a;
+  --color-ink-3: #7b7266;
+  --color-line: rgb(31 27 22 / 0.08);
+  --color-line-strong: rgb(31 27 22 / 0.16);
+  --color-line-hover: rgb(31 27 22 / 0.28);
 
-  --color-purple-50: #f4effe;
-  --color-purple-100: #e8dffd;
-  --color-purple-200: #d0bffb;
-  --color-purple-300: #b08ff7;
-  --color-purple-400: #9664f0;
-  --color-purple-500: #7E46EA;
-  --color-purple-600: #7E46EA;
-  --color-purple-700: #6535c8;
-  --color-purple-800: #4f28a0;
-  --color-purple-900: #3a1d78;
-  --color-purple-950: #1e0d45;
+  /* Roxo da marca, usado só onde importa */
+  --color-accent: #7e46ea;
+  --color-accent-hover: #6b35d4;
+  --color-accent-ink: #6535c8;
+  --color-accent-soft: #f1ebfd;
+
+  /* Semânticas */
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdf3f2;
+  --color-warn: #b45309;
+  --color-positive: #16a34a;
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-enter: enter 420ms var(--ease-brand) both;
+  --animate-fade: fade 200ms var(--ease-brand) both;
+  --animate-pop: pop 220ms var(--ease-brand) both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }
 
-* {
+html {
   scroll-behavior: smooth;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #7E46EA;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6c35d4;
+  scroll-padding-top: 80px;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #ffffff;
-  color: #111111;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+::selection {
+  background: rgb(126 70 234 / 0.18);
 }
 
+/* Scrollbar na cor da marca */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 8px;
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Mantido para TerminalAnimation */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -64,4 +93,18 @@ body {
 
 .animate-fadeIn {
   animation: fadeIn 0.25s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
 }

@@ -1,6 +1,6 @@
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { UserPlus, LinkIcon, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { memberSchema, type MemberSchemaData } from '../../schemas/memberSchema'
 import { INTEREST_AREAS, EXPERIENCE_LEVELS, AVAILABILITY_OPTIONS, BRAZIL_STATES } from '../../constants/options'
 import { maskWhatsApp } from '../../utils/masks'
@@ -9,7 +9,7 @@ import { Button } from '../ui/Button'
 import { Input } from '../ui/Input'
 import { Select } from '../ui/Select'
 import { Textarea } from '../ui/Textarea'
-import { FormField } from '../ui/FormField'
+import { FormField, FieldError } from '../ui/FormField'
 import { DuplicateModal } from '../ui/DuplicateModal'
 import { WelcomeModal } from '../ui/WelcomeModal'
 
@@ -47,31 +47,34 @@ export function MemberForm() {
     <>
     {welcomeName && <WelcomeModal name={welcomeName} onClose={closeWelcomeModal} />}
     {duplicateField && <DuplicateModal field={duplicateField} onClose={closeDuplicateModal} />}
-    <section id="cadastro" className="py-20 bg-white">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-[#7E46EA]/10 rounded-2xl mb-4">
-            <UserPlus className="w-7 h-7 text-[#7E46EA]" />
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-3">
+    <section id="cadastro" className="border-t border-line">
+      <div className="mx-auto max-w-3xl px-4 sm:px-8 py-16 sm:py-24">
+        <div className="mb-8 sm:mb-10">
+          <h2 className="text-[28px] leading-9 font-medium tracking-[-0.01em] text-ink sm:text-4xl sm:leading-[1.15] sm:tracking-[-0.02em]">
             Entre para a comunidade
           </h2>
-          <p className="text-gray-500 text-sm sm:text-lg">
-            Preencha o formulário abaixo. É rápido, gratuito e vale muito.
+          <p className="mt-3 text-base leading-7 text-ink-2 sm:text-lg sm:leading-8">
+            Preencha o formulário abaixo. É rápido e gratuito.
+          </p>
+          <p className="mt-2 text-sm leading-6 text-ink-3">
+            Todos os campos são obrigatórios, exceto os marcados como{' '}
+            <span className="font-mono text-xs">
+              <span aria-hidden="true">// </span>opcional
+            </span>
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-10 space-y-8"
+          className="flex flex-col gap-10 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(31,27,22,0.04)] sm:p-8"
         >
           {/* Dados principais */}
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-100">
+          <fieldset className="min-w-0">
+            <legend className="mb-5 w-full border-b border-line pb-3 text-base font-medium text-ink">
               Informações principais
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            </legend>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <FormField label="Nome completo" htmlFor="full_name" error={errors.full_name?.message} required>
                   <Input id="full_name" placeholder="Seu nome completo" error={!!errors.full_name} {...register('full_name')} />
@@ -149,7 +152,7 @@ export function MemberForm() {
                 />
               </FormField>
             </div>
-          </div>
+          </fieldset>
 
           {/* Sobre */}
           <div>
@@ -163,7 +166,7 @@ export function MemberForm() {
               <Textarea
                 id="about"
                 rows={5}
-                placeholder="Conte um pouco sobre você, sua trajetória e o que espera da comunidade..."
+                placeholder="Ex: estudo React há um ano e quero contribuir com projetos open source"
                 error={!!errors.about}
                 currentLength={aboutValue.length}
                 maxLength={600}
@@ -173,12 +176,11 @@ export function MemberForm() {
           </div>
 
           {/* Links */}
-          <div>
-            <h3 className="text-base font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-100 flex items-center gap-2">
-              <LinkIcon className="w-4 h-4 text-purple-500" />
+          <fieldset className="min-w-0">
+            <legend className="mb-5 w-full border-b border-line pb-3 text-base font-medium text-ink">
               Links e redes sociais
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            </legend>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <FormField label="LinkedIn" htmlFor="linkedin_url" error={errors.linkedin_url?.message} required>
                 <Input id="linkedin_url" placeholder="https://linkedin.com/in/usuario" error={!!errors.linkedin_url} {...register('linkedin_url')} />
               </FormField>
@@ -198,7 +200,11 @@ export function MemberForm() {
                   control={control}
                   render={({ field: { onChange, value, ...field } }) => (
                     <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                      <Phone
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-ink-3 pointer-events-none"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                       <Input
                         id="whatsapp"
                         placeholder="(11) 91234-5678"
@@ -213,53 +219,51 @@ export function MemberForm() {
                 />
               </FormField>
             </div>
-          </div>
+          </fieldset>
 
           {/* Termos */}
           <div>
             <div
-              className={`flex items-start gap-3 p-4 rounded-xl border transition-colors ${
-                errors.terms_accepted ? 'border-red-300 bg-red-50' : 'border-gray-200 bg-gray-50'
+              className={`flex items-start gap-3 rounded-xl border p-4 transition-colors duration-150 ease-brand ${
+                errors.terms_accepted ? 'border-danger/40 bg-danger-soft' : 'border-line bg-raised/60'
               }`}
             >
               <input
                 id="terms_accepted"
                 type="checkbox"
-                className="mt-0.5 w-4 h-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500 cursor-pointer shrink-0"
+                aria-invalid={!!errors.terms_accepted || undefined}
+                aria-describedby={errors.terms_accepted ? 'terms_accepted-error' : undefined}
+                className="mt-1 size-4 shrink-0 cursor-pointer accent-accent rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 {...register('terms_accepted')}
               />
-              <label htmlFor="terms_accepted" className="text-sm text-gray-600 cursor-pointer leading-relaxed">
-                Concordo com os{' '}
-                <span className="text-purple-600 font-medium hover:underline cursor-pointer">
-                  Termos de Uso
-                </span>{' '}
-                e{' '}
-                <span className="text-purple-600 font-medium hover:underline cursor-pointer">
-                  Política de Privacidade
-                </span>{' '}
-                do Café Bugado. Meus dados serão usados apenas para fins da comunidade.
+              <label htmlFor="terms_accepted" className="cursor-pointer text-sm leading-6 text-ink-2">
+                Concordo com os <span className="font-medium text-ink">Termos de Uso</span> e{' '}
+                <span className="font-medium text-ink">Política de Privacidade</span> do Café Bugado. Meus dados
+                serão usados apenas para fins da comunidade.
               </label>
             </div>
             {errors.terms_accepted && (
-              <p className="text-xs text-red-600 mt-1.5 ml-1 flex items-center gap-1" role="alert">
-                <span>⚠</span> {errors.terms_accepted.message}
-              </p>
+              <div className="mt-2">
+                <FieldError id="terms_accepted-error">{errors.terms_accepted.message}</FieldError>
+              </div>
             )}
           </div>
 
-          <Button
-            type="submit"
-            size="lg"
-            fullWidth
-            loading={isLoading}
-            disabled={!isValid || isLoading}
-          >
-            {isLoading ? 'Enviando cadastro...' : 'Entrar na comunidade'}
-          </Button>
+          <div className="flex flex-col gap-3">
+            <Button
+              type="submit"
+              size="lg"
+              fullWidth
+              loading={isLoading}
+              disabled={!isValid || isLoading}
+            >
+              {isLoading ? 'Enviando cadastro…' : 'Entrar na comunidade'}
+            </Button>
 
-          <p className="text-center text-xs text-gray-400">
-            Seus dados ficam seguros e não serão compartilhados com terceiros.
-          </p>
+            <p className="text-center text-[13px] leading-5 text-ink-3">
+              Seus dados ficam seguros e não serão compartilhados com terceiros
+            </p>
+          </div>
         </form>
       </div>
     </section>
